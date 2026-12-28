@@ -32,6 +32,6 @@ One Android phone, one AI account and 20 runs. I have not interviewed TensorPass
 
 ## How it was made
 
-AI agents searched the reports, ran the phone test through my computer, and helped write the page and its code. Models: [AI models and versions].
+AI agents (Claude, by Anthropic) searched the reports, ran the phone test through my computer, and helped write the page and its code.
 
 Independent work, not made by TensorPass.
