@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pick up where it stopped</title>
+  <meta name="description" content="A release plan for the TensorPass phone app, built on 20 test runs on a real phone.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band">
+  <div class="inner">
+    <p class="small">A release plan for the TensorPass phone app, by Subhan Ahmed. 29 December 2026. Independent work, not made by TensorPass.</p>
+    <div class="columns hero">
+      <div>
+        <h1>Pick up where it stopped</h1>
+        <p class="lead">I tested TensorPass 0.2.6 on my phone. When the internet dropped for 30 seconds, the answer stopped, and it did not go on when the internet came back. I would fix that in the next release, right after the two crashes.</p>
+        <p>Try it. Start the answer, then switch the internet off and on again while it writes.</p>
+        <fieldset>
+          <legend>Version</legend>
+          <div class="controls">
+            <label><input type="radio" name="version" value="now" checked> The app now</label>
+            <label><input type="radio" name="version" value="next"> My proposal</label>
+          </div>
+        </fieldset>
+        <div class="controls">
+          <button type="button" id="start">Start the answer</button>
+          <label class="internet"><input type="checkbox" id="internet" checked disabled> Internet</label>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <p class="question">How do I start running?</p>
+          <p id="answer"></p>
+          <div role="status">
+            <div class="message" id="message" hidden><strong id="message-title"></strong><p id="message-text"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="band panel">
+  <div class="inner">
+    <h2>What happened on my phone</h2>
+    <table>
+      <caption>20 runs, with a Claude account on one Android 15 phone</caption>
+      <thead><tr><th scope="col">What I did after asking</th><th scope="col">What came back</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Internet off for 30 seconds, app open</th><td><span class="result">0 of 2 finished</span><br>Both stopped partway, and neither went on by itself.</td></tr>
+        <tr><th scope="row">Home screen for a minute</th><td><span class="result">14 of 15 finished</span><br>One came back with no answer at all.</td></tr>
+        <tr><th scope="row">Screen off for a minute</th><td><span class="result">2 of 2 finished</span><br>The phone was in use around both, so they count for less.</td></tr>
+        <tr><th scope="row">Stayed in the app</th><td><span class="result">1 of 1 finished</span></td></tr>
+      </tbody>
+    </table>
+    <div class="shots">
+      <figure>
+        <img src="phone-test/screenshots/internet-drop.png" width="720" height="760" alt="The TensorPass app after the internet came back. The answer ends in the middle of a list. Below it: Answer stopped. The answer stopped before the end. Ask again to get the whole answer.">
+        <figcaption>After the internet came back. The app is honest about it, and that is good. But the only way on it offers is to ask again, from the start, on your own AI plan.</figcaption>
+      </figure>
+      <figure>
+        <img src="phone-test/screenshots/lost-answer.png" width="720" height="760" alt="The TensorPass app after a minute on the home screen. Below the question: This message has no answer. Ask again.">
+        <figcaption>After a minute on the home screen. This is the message from <a href="https://github.com/tensorpass/aiconnect/issues/1098">issue 1098</a>, reported on 0.2.5. I saw it once on 0.2.6.</figcaption>
+      </figure>
+    </div>
+    <p class="small" id="limits">This is one phone and few runs, so these are not rates. <a href="https://github.com/subhan900/pick-up-where-it-stopped/tree/main/phone-test">The method, all results, the screenshots and one mistake of my own</a> are in the repository.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inner">
+    <h2>The test changed my plan</h2>
+    <div class="columns">
+      <div>
+        <h3>Before: keep answers running in the background</h3>
+        <p>I had read issue 1098 and planned a release around it. But 14 of my 15 answers finished while I was away for a minute. More work there would chase the rare case and miss the internet drop.</p>
+      </div>
+      <div>
+        <h3>After: go on from where it stopped</h3>
+        <p>Going on from the saved text helps whenever some text has arrived. It would not have saved my one lost answer, which had none, so that one gets its own check. A phone loses its connection in lifts, trains and basements, so I expect this to matter every day. I have not measured that.</p>
+      </div>
+    </div>
+    <h3 id="how">How it could work</h3>
+    <p>Claude’s guide describes it: send back the text so far and <a href="https://platform.claude.com/docs/build-with-claude/streaming">ask Claude to go on</a>. OpenAI can <a href="https://developers.openai.com/api/docs/guides/background">hand over the rest</a>, if the answer was started in its background mode. Both guides are for developer accounts. Whether it works with the plans that people connect is my first question to engineering.</p>
+  </div>
+</section>
+
+<section class="band panel">
+  <div class="inner">
+    <h2>The order I would ship in</h2>
+    <ol class="plan" role="list">
+      <li><span class="stage now">First</span><div><h3>The two crashes</h3><p>The app closes when you <a href="https://github.com/tensorpass/aiconnect/issues/1245">approve a site</a>, and on some Android 11 phones when you <a href="https://github.com/tensorpass/aiconnect/issues/1262">pick a provider</a>. Both are marked urgent, and the team has picked them up. This release waits for them.</p></div></li>
+      <li><span class="stage now">This release</span><div><h3>Answers pick up where they stopped</h3><p>The app goes on once by itself, because you already asked. That uses some of your plan, but I expect less than starting over. If your agent has used a tool, it asks you first, so nothing happens twice. If no text arrived, it offers Ask again and says what that costs. The <a href="https://github.com/subhan900/pick-up-where-it-stopped/blob/main/SPEC.md">spec</a> has the acceptance checks.</p></div></li>
+      <li><span class="stage now">With it</span><div><h3>Four fixes for Back and the keyboard</h3><p>Back in Settings leaves the app. <a href="https://github.com/tensorpass/aiconnect/issues/972">Issue 972</a> has it, and it happened on my phone too.</p></div></li>
+      <li><span class="stage">Next</span><div><h3>Accounts that will not connect, and a clearer first run</h3><p>This was a close call, because more reports are about these. I put them second because part of the fix belongs to the AI providers, and I have not seen where new people get stuck. I would watch five of them during this release. If they give up before their first answer, I swap the two.</p></div></li>
+      <li><span class="stage">Not now</span><div><h3>Starter prompts, a settings shortcut, saved browsing history</h3><p>All reasonable, and none of them helps if the answer does not arrive. <a href="https://github.com/subhan900/pick-up-where-it-stopped/blob/main/app-reports.csv">Each of the 22 app reports I used</a> has a decision and a reason.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inner columns">
+    <div>
+      <h2>How I would know it worked</h2>
+      <p>The app sends no usage data, and I would keep it that way.</p>
+      <ul>
+        <li><strong>Before release:</strong> 20 internet drops on each of five phones, split between Claude and ChatGPT. At least 18 of 20 answers finish on every phone, with no part missing or repeated.</li>
+        <li><strong>Every week:</strong> watch five people use the app on a phone that loses its connection.</li>
+        <li><strong>After release:</strong> count new reports and store reviews about lost or stopped answers.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What would change my mind</h2>
+      <ul>
+        <li><strong>The plans do not allow it.</strong> Then I would keep the text, say what asking again costs, and move accounts that will not connect up.</li>
+        <li><strong>The second half does not fit the first.</strong> If people notice the join, asking again is better.</li>
+        <li><strong>People do not mind asking again.</strong> I have not interviewed TensorPass users yet. If five of them shrug, accounts that will not connect move up.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band panel">
+  <div class="inner">
+    <h2>Whose work this builds on, and how it was made</h2>
+    <p>I know this problem from my own app. In Pagephonic, translating a book takes a while, so it shows its progress and picks up where it stopped.</p>
+    <ul>
+      <li>lLeoNeedl and thecodeflare reported and confirmed issue 1098. temirsan reported issue 972.</li>
+      <li><a href="https://github.com/AhsenSaeed/Still-Open">Still Open</a> by AhsenSaeed shows an Android app where a demo answer finishes in the background.</li>
+      <li><a href="https://github.com/ayeshaashrafsoftmind-maker/first-answer">First Answer</a> by Ayesha Ashraf is the best work I found on accounts that will not connect. I would start from it for the release after this one.</li>
+    </ul>
+    <p>AI agents searched the reports, ran the phone test through my computer, and helped write this page and its code. Models: <mark>[AI models and versions]</mark>. The phone at the top is a drawing with a made up answer. The screenshots are from the real app.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="inner">
+    <h2>Subhan Ahmed</h2>
+    <p>Technical project manager, former Flutter developer, and maker of <a href="https://pagephonic.com">Pagephonic</a>, an audiobook app on Google Play.</p>
+    <p class="small">TensorPass is a trademark of its owner. This page is a work sample for a job application.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

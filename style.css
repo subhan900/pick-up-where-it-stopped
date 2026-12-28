@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#dff1f7, #06222e);
+  --panel: light-dark(#ffffff, #0c3140);
+  --ink: light-dark(#06222e, #e3f3f8);
+  --soft: light-dark(#36545f, #a5c3cd);
+  --line: light-dark(#b4d5e0, #1f4c5d);
+  --accent: light-dark(#c4104f, #ff6d9f);
+  --on-accent: light-dark(#ffffff, #06222e);
+  --display: "Space Grotesk", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16.5px/1.55 Inter, system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(38px, 6.4vw, 64px); line-height: 1; }
+h2 { font-size: clamp(25px, 3.4vw, 34px); margin-bottom: 14px; }
+h3 { font-size: 21px; margin-bottom: 5px; }
+p { margin: 0 0 14px; max-width: 66ch; }
+ul { margin: 0 0 14px; padding-left: 20px; max-width: 70ch; }
+li { margin-bottom: 7px; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Page bands */
+.band { padding: clamp(28px, 4.5vw, 60px) max(5vw, 16px); }
+.band.panel { background: var(--panel); }
+.inner { max-width: 1080px; margin: auto; }
+.columns { display: grid; gap: 22px clamp(24px, 4vw, 56px); }
+.small { font-size: 14px; color: var(--soft); }
+.lead { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.42; margin-top: 18px; }
+
+/* The demo */
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 600; padding: 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin: 6px 0 16px; }
+.controls label { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; cursor: pointer; }
+input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+button { min-height: 46px; padding: 8px 20px; border: 0; border-radius: 9px; background: var(--accent); color: var(--on-accent); font: 600 16px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+.controls .internet { font-weight: 600; }
+.internet input { width: 26px; height: 26px; }
+.phone { max-width: 350px; padding: 9px; border-radius: 38px; background: #0b0f12; box-shadow: 0 0 0 1.5px #51666f; }
+.screen { min-height: 480px; padding: 26px 18px; border-radius: 30px; background: #ffffff; color: #10191d; font-size: 15px; line-height: 1.5; }
+.question { width: fit-content; max-width: 88%; margin: 0 0 16px auto; padding: 9px 13px; border-radius: 15px 15px 4px 15px; background: #dff1f7; }
+.message { padding: 12px 14px; border: 1.5px solid #c9d7dc; border-radius: 13px; }
+.message strong { display: block; margin-bottom: 3px; }
+.message p { margin: 0; }
+#limits, #how { margin-top: 18px; }
+[hidden] { display: none; }
+
+/* The evidence */
+.shots { display: grid; gap: 24px clamp(24px, 4vw, 56px); margin-top: 26px; }
+figure { margin: 0; }
+figure img { width: 100%; border-radius: 16px; }
+figcaption { font-size: 15px; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+th, td { padding: 11px 14px 11px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { font-weight: 600; }
+tbody th { font-weight: 400; width: 45%; }
+label:has(:disabled) { opacity: 0.55; cursor: default; }
+.result { font: 700 22px/1.2 var(--display); }
+
+/* The plan */
+.plan { list-style: none; margin: 0; padding: 0; max-width: none; }
+.plan > li { display: grid; gap: 8px 26px; margin: 0; padding: 20px 0; border-top: 2px solid var(--ink); }
+.plan p { margin: 0; }
+.stage { justify-self: start; align-self: start; padding: 6px 10px; border-radius: 6px; border: 1.5px solid var(--ink); font: 700 15px/1 var(--display); }
+.stage.now { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+footer { --accent: #ff6d9f; background: #06222e; color: #e3f3f8; }
+footer .small { color: #a5c3cd; }
+
+@media (min-width: 760px) {
+  .columns, .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; }
+  .plan > li { grid-template-columns: 150px minmax(0, 1fr); }
+}
