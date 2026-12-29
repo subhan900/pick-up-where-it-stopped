@@ -88,9 +88,10 @@ footer .small { color: #a5c3cd; }
 @media (max-width: 375px) { .phone { min-height: 660px; } }
 
 @media (min-width: 600px) { #hint { min-height: 0; } }
+@media (min-width: 600px) and (max-width: 979px) { .phone { min-height: 370px; } }
 
 @media (min-width: 980px) {
-  .hero { grid-template: "intro phones" 1fr "controls phones" 1fr / minmax(0, 1fr) minmax(0, 500px); row-gap: 8px; }
+  .hero { grid-template: "intro phones" auto "controls phones" auto / minmax(0, 1fr) minmax(0, 500px); row-gap: 8px; }
   .intro { grid-area: intro; align-self: end; }
   .phones { grid-area: phones; }
   .controls { grid-area: controls; }
