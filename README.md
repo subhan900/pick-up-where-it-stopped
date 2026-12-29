@@ -9,7 +9,7 @@ A release plan for the TensorPass phone app, by Subhan Ahmed. I tested the app o
 | [SPEC.md](SPEC.md) | What to build, with acceptance checks |
 | [phone-test](phone-test) | Method, results and screenshots of 20 runs |
 | [app-reports.csv](app-reports.csv) | The 22 app reports that could change this plan, each with a decision and a reason |
-| `index.html`, `style.css`, `app.js` | The page and its demo |
+| `index.html`, `style.css`, `app.js`, `icon.svg` | The page and its demo |
 | `tests` | Checks that the page, the test results and the reports agree |
 
 ## Run it

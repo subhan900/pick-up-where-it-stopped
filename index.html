@@ -5,6 +5,7 @@
   <title>Pick up where it stopped</title>
   <meta name="description" content="A release plan for the TensorPass phone app, built on 20 test runs on a real phone.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,13 +18,11 @@
       <div>
         <h1>Pick up where it stopped</h1>
         <p class="lead">I tested TensorPass 0.2.6 on my phone. When the internet dropped for 30 seconds, the answer stopped, and it did not go on when the internet came back. I would fix that in the next release, right after the two crashes.</p>
-        <p>Try it. Start the answer, then switch the internet off and on again while it writes.</p>
+        <p>Try both versions. Start the answer, then switch the internet off and on again while it writes.</p>
         <fieldset>
           <legend>Version</legend>
-          <div class="controls">
-            <label><input type="radio" name="version" value="now" checked> The app now</label>
-            <label><input type="radio" name="version" value="next"> My proposal</label>
-          </div>
+          <label class="version"><input type="radio" name="version" value="now" checked> <span><b>The app now:</b> the answer stops, and you have to ask again.</span></label>
+          <label class="version"><input type="radio" name="version" value="next"> <span><b>My proposal:</b> the answer waits, then goes on by itself.</span></label>
         </fieldset>
         <div class="controls">
           <button type="button" id="start">Start the answer</button>
