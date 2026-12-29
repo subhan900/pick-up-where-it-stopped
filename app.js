@@ -11,11 +11,11 @@
 
   // One button leads through the demo, so each state has one next state.
   const STATES = {
-    writing: { next: "offline", button: "Switch the internet off", hint: "Both versions are writing. Now switch the internet off." },
-    finishedTooSoon: { next: "writing", button: "Start over", hint: "Both finished, because the internet stayed on. Start over and switch it off sooner." },
+    writing: { next: "offline", button: "Switch the internet off", hint: "Both are writing. Now switch the internet off." },
+    finishedTooSoon: { next: "writing", button: "Start over", hint: "Both finished. Start over and switch it off sooner." },
     offline: { next: "back", button: "Switch the internet on", hint: "The internet is off. Switch it on again." },
     back: { next: "writing", button: "Start over", hint: "The internet is back. Only my proposal goes on." },
-    finished: { next: "writing", button: "Start over", hint: "My proposal finished the answer. In the app now, you have to ask again." },
+    finished: { next: "writing", button: "Start over", hint: "Only my proposal finished the answer." },
   };
 
   let state = "finished";
@@ -43,7 +43,9 @@
     render();
   };
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (event) => {
+    // The second half of a double click would skip a state.
+    if (event.detail > 1) return;
     state = STATES[state].next;
     if (state === "writing") written = { appNow: WORDS_AT_START, proposal: WORDS_AT_START };
     render();
