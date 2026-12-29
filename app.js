@@ -1,92 +1,53 @@
-// A drawn phone that writes an answer while the reader switches the internet off and on.
+// Two drawn phones write the same answer while the reader switches the internet off and on.
 {
-  const ANSWER =
-    "Start with three short runs this week, on Monday, Wednesday and Saturday. " +
-    "Run slowly enough to talk, for one minute, then walk for two. Do that eight times. " +
-    "Rest on the days between, because that is when your legs get stronger. " +
-    "Next week, run for two minutes at a time. " +
-    "If something hurts, stop and give it two days.";
-  const WORDS = ANSWER.split(" ");
+  const MILLISECONDS_PER_WORD = 280;
   const WORDS_AT_START = 6;
-  const MILLISECONDS_PER_WORD = 220;
 
-  const answer = document.getElementById("answer");
-  const message = document.getElementById("message");
-  const messageTitle = document.getElementById("message-title");
-  const messageText = document.getElementById("message-text");
-  const internet = document.getElementById("internet");
-  const startButton = document.getElementById("start");
-  const versions = document.querySelectorAll("input[name=version]");
+  const button = document.getElementById("step");
+  const hint = document.getElementById("hint");
+  const appNow = document.getElementById("app-now");
+  const proposal = document.getElementById("proposal");
+  const words = proposal.querySelector(".answer").textContent.split(" ");
 
-  // The app today ends the answer when the connection drops. The wording is the app's own.
-  const STOPPED = {
-    title: "Answer stopped",
-    text: "The answer stopped before the end. Ask again to get the whole answer.",
-  };
-  const WAITING = {
-    title: "Waiting for the internet",
-    text: "Your answer so far is safe. It goes on when you are connected.",
-  };
-  // The app goes on by itself once. After that, the person decides.
-  const PAUSED = {
-    title: "Answer stopped again",
-    text: "Your answer so far is safe. The app would show a Continue button here.",
-  };
-  const RESUMED = { title: "Connected again", text: "Your answer went on from where it stopped." };
-
-  let started = false;
-  let written;
-  let stopped;
-  let resumed;
-
-  const isProposed = () => document.querySelector("input[name=version]:checked").value === "next";
-
-  const currentMessage = () => {
-    if (!started) return null;
-    if (stopped) return isProposed() ? PAUSED : STOPPED;
-    if (written === WORDS.length) return resumed ? RESUMED : null;
-    return internet.checked ? null : WAITING;
+  // One button leads through the demo, so each state has one next state.
+  const STATES = {
+    writing: { next: "offline", button: "Switch the internet off", hint: "Both versions are writing. Now switch the internet off." },
+    finishedTooSoon: { next: "writing", button: "Start over", hint: "Both finished, because the internet stayed on. Start over and switch it off sooner." },
+    offline: { next: "back", button: "Switch the internet on", hint: "The internet is off. Switch it on again." },
+    back: { next: "writing", button: "Start over", hint: "The internet is back. Only my proposal goes on." },
+    finished: { next: "writing", button: "Start over", hint: "My proposal finished the answer. In the app now, you have to ask again." },
   };
 
-  const render = () => {
-    answer.textContent = WORDS.slice(0, written).join(" ");
-    const current = currentMessage();
-    message.hidden = current === null;
-    if (current && messageTitle.textContent !== current.title) {
-      messageTitle.textContent = current.title;
-      messageText.textContent = current.text;
+  let state = "finished";
+  let written = { appNow: 0, proposal: 0 };
+
+  const renderPhone = (phone, count) => {
+    phone.querySelector(".answer").textContent = words.slice(0, count).join(" ");
+    for (const message of phone.querySelectorAll(".message")) {
+      message.hidden = !message.dataset.states.split(" ").includes(state);
     }
   };
 
-  const reset = () => {
-    written = WORDS_AT_START;
-    stopped = false;
-    resumed = false;
-    messageTitle.textContent = "";
-    internet.checked = true;
-    render();
+  const render = () => {
+    renderPhone(appNow, written.appNow);
+    renderPhone(proposal, written.proposal);
+    if (hint.textContent !== STATES[state].hint) hint.textContent = STATES[state].hint;
+    button.textContent = STATES[state].button;
   };
 
   const writeNextWord = () => {
-    if (!started || stopped || !internet.checked || written === WORDS.length) return;
-    written += 1;
+    if (state !== "writing" && state !== "back") return;
+    if (state === "writing") written.appNow += 1;
+    written.proposal += 1;
+    if (written.proposal === words.length) state = state === "writing" ? "finishedTooSoon" : "finished";
     render();
   };
 
-  internet.addEventListener("change", () => {
-    const isWriting = started && written < WORDS.length && !stopped;
-    if (isWriting && !internet.checked && (!isProposed() || resumed)) stopped = true;
-    if (isWriting && internet.checked) resumed = true;
+  button.addEventListener("click", () => {
+    state = STATES[state].next;
+    if (state === "writing") written = { appNow: WORDS_AT_START, proposal: WORDS_AT_START };
     render();
   });
-  startButton.addEventListener("click", () => {
-    started = true;
-    startButton.textContent = "Start over";
-    internet.disabled = false;
-    reset();
-  });
-  for (const version of versions) version.addEventListener("change", reset);
 
-  reset();
   setInterval(writeNextWord, MILLISECONDS_PER_WORD);
 }

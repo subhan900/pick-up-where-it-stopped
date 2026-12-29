@@ -5,6 +5,12 @@
   <title>Pick up where it stopped</title>
   <meta name="description" content="A release plan for the TensorPass phone app, built on 20 test runs on a real phone.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="Pick up where it stopped">
+  <meta property="og:description" content="A release plan for the TensorPass phone app, built on 20 test runs on a real phone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://subhan900.github.io/pick-up-where-it-stopped/">
+  <meta property="og:image" content="https://subhan900.github.io/pick-up-where-it-stopped/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
   <link rel="stylesheet" href="style.css">
@@ -18,25 +24,27 @@
       <div>
         <h1>Pick up where it stopped</h1>
         <p class="lead">I tested TensorPass 0.2.6 on my phone. When the internet dropped for 30 seconds, the answer stopped, and it did not go on when the internet came back. I would fix that in the next release, right after the two crashes.</p>
-        <p>Try both versions. Start the answer, then switch the internet off and on again while it writes.</p>
-        <fieldset>
-          <legend>Version</legend>
-          <label class="version"><input type="radio" name="version" value="now" checked> <span><b>The app now:</b> the answer stops, and you have to ask again.</span></label>
-          <label class="version"><input type="radio" name="version" value="next"> <span><b>My proposal:</b> the answer waits, then goes on by itself.</span></label>
-        </fieldset>
-        <div class="controls">
-          <button type="button" id="start">Start the answer</button>
-          <label class="internet"><input type="checkbox" id="internet" checked disabled> Internet</label>
-        </div>
+        <p id="hint" role="status">Here are both versions after the internet dropped and came back.</p>
+        <button type="button" id="step">Try it yourself</button>
       </div>
-      <div class="phone">
-        <div class="screen">
-          <p class="question">How do I start running?</p>
-          <p id="answer"></p>
-          <div role="status">
-            <div class="message" id="message" hidden><strong id="message-title"></strong><p id="message-text"></p></div>
+      <div class="phones">
+        <figure id="app-now">
+          <figcaption>The app now</figcaption>
+          <div class="phone">
+            <p class="question">How do I start running?</p>
+            <p class="answer">Start with three short runs this week, on Monday, Wednesday and Saturday. Run slowly</p>
+            <div class="message" data-states="offline back finished"><strong>Answer stopped</strong><p>The answer stopped before the end. Ask again to get the whole answer.</p></div>
           </div>
-        </div>
+        </figure>
+        <figure id="proposal">
+          <figcaption>My proposal</figcaption>
+          <div class="phone">
+            <p class="question">How do I start running?</p>
+            <p class="answer">Start with three short runs this week, on Monday, Wednesday and Saturday. Run slowly enough to talk for one minute, then walk for two. Do that eight times. If something hurts, stop and rest for two days.</p>
+            <div class="message" data-states="offline" hidden><strong>Waiting for the internet</strong><p>Your answer so far is safe. It goes on when you are connected.</p></div>
+            <div class="message" data-states="finished"><strong>Connected again</strong><p>Your answer went on from where it stopped.</p></div>
+          </div>
+        </figure>
       </div>
     </div>
   </div>
@@ -64,7 +72,7 @@
       </figure>
       <figure>
         <img src="phone-test/screenshots/lost-answer.png" width="720" height="760" alt="The TensorPass app after a minute on the home screen. Below the question: This message has no answer. Ask again.">
-        <figcaption>After a minute on the home screen. This is the message from <a href="https://github.com/tensorpass/aiconnect/issues/1098">issue 1098</a>, reported on 0.2.5. I saw it once on 0.2.6.</figcaption>
+        <figcaption>After a minute on the home screen. This is the message from <a href="https://github.com/tensorpass/aiconnect/issues/1098">issue 1098</a>, reported on 0.2.5. I saw it once on 0.2.6. The DONE-MARK line is my way to check that an answer is complete.</figcaption>
       </figure>
     </div>
     <p class="small" id="limits">This is one phone and few runs, so these are not rates. <a href="https://github.com/subhan900/pick-up-where-it-stopped/tree/main/phone-test">The method, all results, the screenshots and one mistake of my own</a> are in the repository.</p>
@@ -133,7 +141,7 @@
       <li><a href="https://github.com/AhsenSaeed/Still-Open">Still Open</a> by AhsenSaeed shows an Android app where a demo answer finishes in the background.</li>
       <li><a href="https://github.com/ayeshaashrafsoftmind-maker/first-answer">First Answer</a> by Ayesha Ashraf is the best work I found on accounts that will not connect. I would start from it for the release after this one.</li>
     </ul>
-    <p>AI agents (Claude, by Anthropic) searched the reports, ran the phone test through my computer, and helped write this page and its code. The phone at the top is a drawing with a made up answer. The screenshots are from the real app.</p>
+    <p>AI agents (Claude, by Anthropic) searched the reports, ran the phone test through my computer, and helped write this page and its code. The phones at the top are drawings with a made up answer. The screenshots are from the real app.</p>
   </div>
 </section>
 
