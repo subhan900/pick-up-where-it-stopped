@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
-  <link rel="stylesheet" href="style.css?v=096fe0">
+  <link rel="stylesheet" href="style.css?v=57521f">
 </head>
 <body>
 
@@ -23,14 +23,14 @@
     <div class="columns hero">
       <div class="intro">
         <h1>Pick up where it stopped</h1>
-        <p class="lead">I tested TensorPass 0.2.6 on my phone. When the internet dropped for 30 seconds, the answer stopped, and it did not go on when the internet came back. I would fix that in the next release, right after the two crashes.</p>
+        <p class="lead">I tested TensorPass 0.2.6 on my phone. When the internet dropped for 30 seconds, the answer stopped, and it did not go on when the internet came back. I would fix that in the next release, right after the two crashes already reported.</p>
       </div>
       <div class="phones">
         <figure id="app-now">
           <figcaption>The app now</figcaption>
           <div class="phone">
             <p class="question">How do I start running?</p>
-            <p class="answer">Start with three short runs this week, on Monday, Wednesday and Saturday. Run slowly</p>
+            <p class="answer">Start with three short runs this week. Run slowly for one</p>
             <div class="message" data-states="offline back finished"><strong>Answer stopped</strong><p>The answer stopped before the end. Ask again to get the whole answer.</p></div>
           </div>
         </figure>
@@ -38,15 +38,19 @@
           <figcaption>My proposal</figcaption>
           <div class="phone">
             <p class="question">How do I start running?</p>
-            <p class="answer">Start with three short runs this week, on Monday, Wednesday and Saturday. Run slowly enough to talk for one minute, then walk for two. Do that eight times. If something hurts, stop and rest for two days.</p>
+            <p class="answer">Start with three short runs this week. Run slowly for one minute, then walk for two. Do that eight times. If something hurts, stop and rest for two days.</p>
             <div class="message" data-states="offline" hidden><strong>Waiting for the internet</strong><p>Your answer so far is safe. It goes on when you are connected.</p></div>
             <div class="message" data-states="finished"><strong>Connected again</strong><p>Your answer went on from where it stopped.</p></div>
           </div>
         </figure>
       </div>
       <div class="controls">
-        <p id="hint" role="status">Both versions, after the internet dropped and came back.</p>
-        <button type="button" id="step">Try it yourself</button>
+        <p id="hint" role="status">The internet dropped and came back.</p>
+        <div class="actions">
+          <button type="button" id="step">Try an internet drop</button>
+          <a href="https://github.com/subhan900/pick-up-where-it-stopped/blob/main/SPEC.md">Read the spec</a>
+        </div>
+        <p class="small">The phones are drawings with a made up answer. The screenshots below are from the real app.</p>
       </div>
     </div>
   </div>
@@ -69,11 +73,11 @@
     </table>
     <div class="shots">
       <figure>
-        <img src="phone-test/screenshots/internet-drop.png" width="720" height="760" alt="The TensorPass app after the internet came back. The answer ends in the middle of a list. Below it: Answer stopped. The answer stopped before the end. Ask again to get the whole answer.">
+        <img src="phone-test/screenshots/internet-drop.png" width="720" height="704" alt="The TensorPass app after the internet came back. The answer ends in the middle of a list. Below it: Answer stopped. The answer stopped before the end. Ask again to get the whole answer.">
         <figcaption>After the internet came back. The app is honest about it, and that is good. But the only way on it offers is to ask again, from the start, on your own AI plan.</figcaption>
       </figure>
       <figure>
-        <img src="phone-test/screenshots/lost-answer.png" width="720" height="760" alt="The TensorPass app after a minute on the home screen. Below the question: This message has no answer. Ask again.">
+        <img src="phone-test/screenshots/lost-answer.png" width="720" height="704" alt="The TensorPass app after a minute on the home screen. Below the question: This message has no answer. Ask again.">
         <figcaption>After a minute on the home screen. This is the message from <a href="https://github.com/tensorpass/aiconnect/issues/1098">issue 1098</a>, reported on 0.2.5. I saw it once on 0.2.6. The DONE-MARK line is my way to check that an answer is complete.</figcaption>
       </figure>
     </div>
@@ -103,9 +107,9 @@
   <div class="inner">
     <h2>The order I would ship in</h2>
     <ol class="plan" role="list">
-      <li><span class="stage now">First</span><div><h3>The two crashes</h3><p>The app closes when you <a href="https://github.com/tensorpass/aiconnect/issues/1245">approve a site</a>, and on some Android 11 phones when you <a href="https://github.com/tensorpass/aiconnect/issues/1262">pick a provider</a>. Both are marked urgent, and the team has picked them up. This release waits for them.</p></div></li>
+      <li><span class="stage">First</span><div><h3>The two crashes</h3><p>The app closes when you <a href="https://github.com/tensorpass/aiconnect/issues/1245">approve a site</a>, and on some Android 11 phones when you <a href="https://github.com/tensorpass/aiconnect/issues/1262">pick a provider</a>. Both are marked urgent, and the team has picked them up. This release waits for them.</p></div></li>
       <li><span class="stage now">This release</span><div><h3>Answers pick up where they stopped</h3><p>The app goes on once by itself, because you already asked. That uses some of your plan, but I expect less than starting over. If your agent has used a tool, it asks you first, so nothing happens twice. If no text arrived, it offers Ask again and says what that costs. The <a href="https://github.com/subhan900/pick-up-where-it-stopped/blob/main/SPEC.md">spec</a> has the acceptance checks.</p></div></li>
-      <li><span class="stage now">With it</span><div><h3>Four fixes for Back and the keyboard</h3><p>Back in Settings leaves the app (<a href="https://github.com/tensorpass/aiconnect/issues/972">972</a>). It happened on my phone too. Back also disconnects every site if a website opened the app (<a href="https://github.com/tensorpass/aiconnect/issues/1463">1463</a>), and the keyboard hides parts of the chat (<a href="https://github.com/tensorpass/aiconnect/issues/1598">1598</a>) and of the model search (<a href="https://github.com/tensorpass/aiconnect/issues/975">975</a>).</p></div></li>
+      <li><span class="stage">With it</span><div><h3>Four fixes for Back and the keyboard</h3><p>Back in Settings leaves the app (<a href="https://github.com/tensorpass/aiconnect/issues/972">972</a>). It happened on my phone too. Back also disconnects every site if a website opened the app (<a href="https://github.com/tensorpass/aiconnect/issues/1463">1463</a>), and the keyboard hides parts of the chat (<a href="https://github.com/tensorpass/aiconnect/issues/1598">1598</a>) and of the model search (<a href="https://github.com/tensorpass/aiconnect/issues/975">975</a>).</p></div></li>
       <li><span class="stage">Next</span><div><h3>Accounts that will not connect, and a clearer first run</h3><p>This was a close call, because more reports are about these. I put them after this release because part of the fix belongs to the AI providers, and I have not seen where new people get stuck. I would watch five of them during this release. If they give up before their first answer, I swap the two.</p></div></li>
       <li><span class="stage">Not now</span><div><h3>Starter prompts, a settings shortcut, saved browsing history</h3><p>All reasonable, and none of them helps if the answer does not arrive. <a href="https://github.com/subhan900/pick-up-where-it-stopped/blob/main/app-reports.csv">Each of the 22 app reports I used</a> has a decision and a reason.</p></div></li>
     </ol>
@@ -126,7 +130,7 @@
     <div>
       <h2>What would change my mind</h2>
       <ul>
-        <li><strong>The plans do not allow it.</strong> Then I would keep the text, say what asking again costs, and move accounts that will not connect up.</li>
+        <li><strong>The AI plans do not allow it.</strong> Then I would keep the text, say what asking again costs, and work on accounts that will not connect first.</li>
         <li><strong>The second half does not fit the first.</strong> If people notice the join, asking again is better.</li>
         <li><strong>People do not mind asking again.</strong> I have not interviewed TensorPass users yet. If five of them shrug, accounts that will not connect move up.</li>
       </ul>
@@ -137,13 +141,12 @@
 <section class="band panel">
   <div class="inner">
     <h2>Whose work this builds on, and how it was made</h2>
-    <p>I know this problem from my own app. In Pagephonic, translating a book takes a while, so it shows its progress and picks up where it stopped.</p>
     <ul>
       <li>lLeoNeedl and thecodeflare reported and confirmed issue 1098. temirsan reported issue 972.</li>
       <li><a href="https://github.com/AhsenSaeed/Still-Open">Still Open</a> by AhsenSaeed shows an Android app where a demo answer finishes in the background.</li>
       <li><a href="https://github.com/ayeshaashrafsoftmind-maker/first-answer">First Answer</a> by Ayesha Ashraf is the best work I found on accounts that will not connect. I would start from it for the release after this one.</li>
     </ul>
-    <p>AI agents (Claude, by Anthropic) searched the reports, ran the phone test through my computer, and helped write this page and its code. The phones at the top are drawings with a made up answer. The screenshots are from the real app.</p>
+    <p>AI agents (Claude, by Anthropic) searched the reports, ran the phone test through my computer, and helped write this page and its code.</p>
   </div>
 </section>
 
@@ -153,10 +156,11 @@
   <div class="inner">
     <h2>Subhan Ahmed</h2>
     <p>Technical project manager, former Flutter developer, and maker of <a href="https://pagephonic.com">Pagephonic</a>, an audiobook app on Google Play.</p>
+    <p>I know this problem from my own app. In Pagephonic, translating a book takes a while, so it shows its progress and picks up where it stopped.</p>
     <p class="small">TensorPass is a trademark of its owner. This page is a work sample for a job application.</p>
   </div>
 </footer>
 
-<script src="app.js?v=096fe0"></script>
+<script src="app.js?v=57521f"></script>
 </body>
 </html>

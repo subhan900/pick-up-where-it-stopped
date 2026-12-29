@@ -2,6 +2,7 @@
 {
   const MILLISECONDS_PER_WORD = 280;
   const WORDS_AT_START = 6;
+  const WORDS_KEPT_FOR_LATER = 9;
 
   const button = document.getElementById("step");
   const hint = document.getElementById("hint");
@@ -11,10 +12,9 @@
 
   // One button leads through the demo, so each state has one next state.
   const STATES = {
-    writing: { next: "offline", button: "Switch the internet off", hint: "Both are writing. Now switch the internet off." },
-    finishedTooSoon: { next: "writing", button: "Start over", hint: "Both finished. Start over and switch it off sooner." },
-    offline: { next: "back", button: "Switch the internet on", hint: "The internet is off. Switch it on again." },
-    back: { next: "writing", button: "Start over", hint: "The internet is back. Only my proposal goes on." },
+    writing: { next: "offline", button: "Switch the internet off", hint: "Both versions are writing." },
+    offline: { next: "back", button: "Switch the internet on", hint: "The internet is off." },
+    back: { next: "writing", button: "Start over", hint: "It is back. Only my proposal goes on." },
     finished: { next: "writing", button: "Start over", hint: "Only my proposal finished the answer." },
   };
 
@@ -36,10 +36,12 @@
   };
 
   const writeNextWord = () => {
-    if (state !== "writing" && state !== "back") return;
+    // The answer waits near its end, so that there is always something left to lose.
+    const canWrite = state === "back" || (state === "writing" && written.proposal < words.length - WORDS_KEPT_FOR_LATER);
+    if (!canWrite) return;
     if (state === "writing") written.appNow += 1;
     written.proposal += 1;
-    if (written.proposal === words.length) state = state === "writing" ? "finishedTooSoon" : "finished";
+    if (written.proposal === words.length) state = "finished";
     render();
   };
 

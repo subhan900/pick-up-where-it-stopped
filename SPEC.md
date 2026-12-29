@@ -95,7 +95,7 @@ Going on by itself is right in the second case because the person has already as
 ## Release
 
 1. Issues 1245 and 1262 are fixed first.
-2. Try the way on with one Claude plan and one ChatGPT plan before building the rest. If neither works, keep the text, say what asking again costs, and move accounts that will not connect up.
+2. Try the way on with one Claude plan and one ChatGPT plan before building the rest. If neither works, keep the text, say what asking again costs, and work on accounts that will not connect first.
 3. 20 internet drops on each of five phones, split between Claude and ChatGPT. At least 18 of 20 answers finish by themselves on every phone.
 4. After release, read every new report and store review about lost or stopped answers.
 
