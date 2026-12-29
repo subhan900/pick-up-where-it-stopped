@@ -50,6 +50,6 @@ test("every local file that the page links to exists", () => {
   const inRepository = /^https:\/\/github\.com\/subhan900\/pick-up-where-it-stopped\/(?:blob|tree)\/main\//;
   for (const [, link] of page.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^https?:/.test(link) && !inRepository.test(link)) continue;
-    assert.ok(existsSync(join(root, link.replace(inRepository, ""))), link);
+    assert.ok(existsSync(join(root, link.replace(inRepository, "").replace(/\?.*/, ""))), link);
   }
 });
