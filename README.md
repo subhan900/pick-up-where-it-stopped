@@ -4,7 +4,7 @@ A release plan for the TensorPass phone app, by Subhan Ahmed. I tested the app o
 
 **[Open the page](https://subhan900.github.io/pick-up-where-it-stopped/)**
 
-[![The answer in the app now stops when the internet drops. In my proposal it goes on from where it stopped.](preview.png)](https://subhan900.github.io/pick-up-where-it-stopped/)
+[![The answer in the app now stops when the internet drops. In my proposal, it goes on from where it stopped.](preview.png)](https://subhan900.github.io/pick-up-where-it-stopped/)
 
 | File | What it is |
 | --- | --- |
